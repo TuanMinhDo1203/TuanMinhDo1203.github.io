@@ -21,8 +21,6 @@ export function Reveal({
 }
 export function SectionTitle({
   title,
-  label,
-  index,
   children,
 }: {
   title: string;
@@ -33,16 +31,6 @@ export function SectionTitle({
   return (
     <div className="section-heading">
       <div className="section-title-copy">
-        {label && (
-          <p className="eyebrow">
-            {index && (
-              <span className="section-index" aria-hidden="true">
-                {index}
-              </span>
-            )}
-            {label}
-          </p>
-        )}
         <h2>{title}</h2>
       </div>
       {children}

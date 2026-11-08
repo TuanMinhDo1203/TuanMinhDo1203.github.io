@@ -15,7 +15,7 @@ export function ExperienceSection() {
           {experience.map((item) => (
             <Reveal className="experience-item" key={item.organization}>
               <div className="experience-identity">
-                <div className="company-logo">
+                <div className={`company-logo ${item.role === "Undergraduate AI Researcher" ? "university-research-logo" : ""}`}>
                   <img
                     src={item.logo}
                     alt={item.organization}
@@ -44,7 +44,6 @@ export function ExperienceSection() {
             {skillGroups.map((group) => (
               <article className="expertise-card" key={group.label}>
                 <h4>{group.label}</h4>
-                <p>{group.description}</p>
                 <p className="expertise-tools">{group.tools}</p>
               </article>
             ))}

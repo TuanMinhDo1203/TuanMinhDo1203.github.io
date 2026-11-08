@@ -10,7 +10,7 @@ export const projects: Project[] = [
     method:
       "Exploring Retinexformer, lightweight architectures, knowledge distillation / PKD, and detector-aware optimization.",
     contribution:
-      "Studying how detector-aware optimization and distillation affect downstream detection, restoration fidelity, and computational cost.",
+      "Studying detector-aware optimization and distillation across restoration quality, detection accuracy, and computational cost.",
     evaluation: [
       { label: "Enhancement quality", metrics: "PSNR · SSIM · LPIPS" },
       { label: "Detection performance", metrics: "mAP" },
@@ -34,7 +34,7 @@ export const projects: Project[] = [
     limitation:
       "Syntax-sensitive recognition remains the main end-to-end bottleneck.",
     contribution:
-      "Built the recognition platform and teacher-review workflow; analyzed component errors and accuracy–latency trade-offs.",
+      "Built asynchronous recognition and teacher-review workflows; optimized CPU inference with OpenVINO and analyzed accuracy–latency trade-offs.",
     tags: ["TrOCR", "OpenVINO", "Handwritten code"],
     url: "https://github.com/TuanMinhDo1203/EXAM_OCR",
     metrics: [{ value: "81.7 → 23.4s", label: "CPU inference time" }],
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     method:
       "YOLO11x exported from PyTorch through ONNX to Qualcomm QNN, with W8A16 quantization on the QCS8550 Hexagon NPU.",
     contribution:
-      "Contributed model export, quantization, QNN runtime integration, and hardware-accelerated HTP inference for a 116-class agricultural detector.",
+      "Contributed export, W8A16 quantization, and QNN/HTP integration for a 116-class YOLO11x detector.",
     tags: ["YOLO11x", "Qualcomm QNN", "W8A16"],
   },
 ];

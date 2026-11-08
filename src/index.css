@@ -3259,3 +3259,78 @@ main > .section {
     font-size: 24px;
   }
 }
+
+/* Overview copy prioritizes figures and evidence; implementation remains available. */
+.contribution-summary {
+  margin-top: 18px;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+.project .project-research,
+.project:not(.project-lowlight) .project-research {
+  display: block;
+  margin-top: 18px;
+}
+.project .project-gallery {
+  margin: 20px 0;
+}
+.project-technical {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.project-technical summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.project-technical p {
+  margin-top: 12px;
+}
+.project-lowlight .project-technical {
+  border-color: #3b4c68;
+  color: #c3cee1;
+}
+.project-lowlight .project-technical summary {
+  color: #b6c8ff;
+}
+.expertise-card {
+  padding-block: 16px;
+}
+.expertise-card h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.expertise-card .expertise-tools {
+  margin-top: 0;
+}
+.project .project-gallery > .research-figure {
+  width: 100%;
+  max-width: none;
+}
+.project .project-gallery .figure-trigger {
+  width: 100%;
+}
+/* Preserve the capstone pipeline's wide native aspect ratio. */
+.project-lowlight .project-gallery {
+  max-width: none;
+}
+.project-lowlight .project-gallery .figure-trigger {
+  height: auto;
+  aspect-ratio: 1672 / 501;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.project-lowlight .project-gallery .figure-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  padding: clamp(8px, 1.2vw, 18px);
+}

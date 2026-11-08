@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
-import { navigation, profile } from "../data/site";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import { navigation } from "../data/site";
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [dark, setDark] = useState(
@@ -30,11 +30,7 @@ export function SiteHeader() {
       <div className="header-inner">
         <a className="brand" href="#home" aria-label="Tuan Minh Do home">
           tm<span>.</span>
-          <span className="brand-name">
-            TUAN MINH DO
-            <br />
-            <small>RESEARCH PORTFOLIO</small>
-          </span>
+
         </a>
         <nav aria-label="Main navigation" className="desktop-nav">
           {navigation.map((name) => (
@@ -44,14 +40,6 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <a
-            className="github-header"
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub <ArrowUpRight size={14} />
-          </a>
           <button
             className="icon-button"
             onClick={() => setDark(!dark)}

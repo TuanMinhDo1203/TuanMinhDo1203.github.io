@@ -8,8 +8,8 @@ export const experience: Experience[] = [
     summary:
       "Connecting enterprise applications with document AI and assisted workflows.",
     contributions: [
-      "Contributed to enterprise applications in OutSystems ODC, working on business workflows, data models, application logic, and API integration for AI-assisted processes.",
-      "For structured field extraction from documents, labeled training data and explored custom model training and testing with Azure AI Document Intelligence.",
+      "Contributed business workflows, data models, application logic, and API integrations to AI-assisted enterprise applications in OutSystems ODC.",
+      "Labeled documents and explored Azure AI Document Intelligence custom model training and testing for structured field extraction.",
     ],
     tags: [
       "OutSystems ODC",
@@ -25,11 +25,23 @@ export const experience: Experience[] = [
     summary:
       "Building components for structured document reconstruction and OCR workflows.",
     contributions: [
-      "To turn OCR output into editable documents, developed post-processing modules that reconstruct DOCX and HTML from OCR JSON while preserving layout consistency.",
-      "Curated and preprocessed domain-specific Vietnamese document datasets for VietOCR fine-tuning, evaluation, and recognition-error analysis.",
-      "Supported distributed OCR inference with Redis, RabbitMQ, and Docker; built logging and monitoring components to track latency and system performance. Collaborated with senior engineers on table-layout detection and asynchronous processing.",
+      "Built OCR JSON → DOCX/HTML post-processing modules to produce editable documents with consistent layouts.",
+      "Curated Vietnamese document datasets for VietOCR fine-tuning, evaluation, and recognition-error analysis.",
+      "Supported distributed OCR inference with Redis, RabbitMQ, and Docker; built latency and performance monitoring. Worked with senior engineers on table detection and asynchronous processing.",
     ],
     tags: ["VietOCR", "Document reconstruction", "Docker", "Redis / RabbitMQ"],
+  },
+  {
+    organization: "FPT University, Da Nang",
+    role: "Undergraduate AI Researcher",
+    period: "Mar 2025 — Present",
+    logo: "/research/fpt-university.png",
+    summary: "Paper and capstone research during undergraduate studies, supervised by Thi-Thu-Hong Phan.",
+    contributions: [
+      "Conduct research through academic papers and the undergraduate capstone under the guidance of Thi-Thu-Hong Phan, spanning computer vision, document recognition, and comparative deep learning experiments.",
+      "Develop and evaluate recognition and image-enhancement methods; investigate detector-aware low-light enhancement and distillation through restoration quality, detection accuracy, and computational cost.",
+    ],
+    tags: ["Computer vision", "Document AI", "Experimental evaluation"],
   },
 ];
 export const skillGroups = [

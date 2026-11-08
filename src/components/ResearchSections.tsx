@@ -1,21 +1,19 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, Code2 } from "lucide-react";
-import { pillars, profile } from "../data/site";
+import { SocialIcon } from "./SocialIcon";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { profile } from "../data/site";
 import { media } from "../data/media";
-import { publications } from "../data/publications";
-import { awards } from "../data/awards";
 import { Reveal, SectionTitle } from "./SectionLayout";
 export function HeroSection() {
   return (
-    <section id="home" className="hero container">
-      <Reveal className="hero-copy">
-        <p className="hero-intro">AI Research · FPT University, Da Nang</p>
-        <h1>
-          Tuan Minh Do<span className="name-period">.</span>
-        </h1>
+    <section id="home" className="hero container" aria-labelledby="hero-name">
+      <div className="hero-copy">
+        <h1 id="hero-name">Tuan Minh Do</h1>
+        <p className="hero-identity">AI Research / Computer Vision</p>
+        <p className="hero-affiliation">AI undergraduate at FPT University, Da Nang</p>
         <p className="hero-summary">
-          Final-year AI student working on computer vision, image restoration,
-          and document intelligence, with a focus on reliable and efficient
-          deep learning.
+          My research focuses on computer vision, low-light image enhancement,
+          and efficient deep learning. I study reliable visual systems with an
+          emphasis on practical deployment.
         </p>
         <div className="hero-buttons">
           <a href="#publications" className="button primary">
@@ -27,57 +25,28 @@ export function HeroSection() {
             </a>
           )}
         </div>
-        <div className="hero-socials">
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            <Code2 size={16} />
-            GitHub
-            <ArrowUpRight size={14} />
+        <div className="hero-socials" aria-label="Professional profiles and email">
+          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <SocialIcon name="github" /> GitHub
           </a>
           {profile.email && (
-            <a
-              href={`mailto:${profile.email}`}
-              aria-label={`Email ${profile.email}`}
-            >
-              Gmail
-              <ArrowUpRight size={14} />
+            <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
+              <SocialIcon name="email" /> Email
             </a>
           )}
           {profile.linkedin && (
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-              <ArrowUpRight size={14} />
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <SocialIcon name="linkedin" /> LinkedIn
             </a>
           )}
           {profile.orcid && (
-            <a href={profile.orcid} target="_blank" rel="noreferrer">
-              ORCID
-              <ArrowUpRight size={14} />
+            <a href={profile.orcid} target="_blank" rel="noreferrer" aria-label="ORCID">
+              <SocialIcon name="orcid" /> ORCID
             </a>
           )}
         </div>
-        <ul className="research-highlights" aria-label="Research record">
-          <li>
-            <strong>{publications.length}</strong>
-            <div>
-              <span>research works</span>
-              <small>published & accepted</small>
-            </div>
-          </li>
-          <li>
-            <strong>
-              {publications.filter((p) => p.role === "First author").length}
-            </strong>
-            <span>first-author</span>
-          </li>
-          <li>
-            <strong>
-              {awards.filter((a) => a.group === "research").length}
-            </strong>
-            <span>paper awards</span>
-          </li>
-        </ul>
-      </Reveal>
-      <Reveal className="hero-portrait">
+      </div>
+      <div className="hero-portrait">
         <img
           src={media.portrait.src}
           alt="Tuan Minh Do"
@@ -85,28 +54,16 @@ export function HeroSection() {
           height={media.portrait.height}
           fetchPriority="high"
         />
-      </Reveal>
+      </div>
     </section>
   );
 }
 export function ResearchFocus() {
+  // Keep existing navigation and fragment URLs without repeating the introduction.
   return (
-    <section
-      id="research"
-      className="research-snapshot container"
-      aria-labelledby="research-focus-title"
-    >
-      <h2 id="research-focus-title" className="eyebrow">
-        RESEARCH FOCUS
-      </h2>
-      <div className="pillar-grid">
-        {pillars.map((pillar) => (
-          <article className="pillar" key={pillar.title}>
-            <h3>{pillar.title}</h3>
-            <p>{pillar.text}</p>
-          </article>
-        ))}
-      </div>
+    <section id="research" className="sr-only" aria-labelledby="research-focus-title">
+      <h2 id="research-focus-title">Research focus</h2>
+      <p>Computer vision, low-light image enhancement, and efficient deep learning.</p>
     </section>
   );
 }
@@ -118,7 +75,7 @@ export function AboutSection() {
           <SectionTitle
             index="05"
             title="Let’s connect."
-            label="CONTACT & ACADEMIC BACKGROUND"
+            label="CONTACT"
           />
           <div className="contact-grid">
             <div>
@@ -144,13 +101,13 @@ export function AboutSection() {
                   <a href={profile.scholar}>Google Scholar</a>
                 )}
                 {profile.linkedin && (
-                  <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
                     LinkedIn
                     <ArrowUpRight size={14} />
                   </a>
                 )}
                 {profile.orcid && (
-                  <a href={profile.orcid} target="_blank" rel="noreferrer">
+                  <a href={profile.orcid} target="_blank" rel="noreferrer" aria-label="ORCID">
                     ORCID
                     <ArrowUpRight size={14} />
                   </a>
@@ -168,21 +125,11 @@ export function AboutSection() {
                 with an emphasis on careful experimentation and efficient
                 systems.
               </p>
-              <div className="education">
-                <img
-                  className="university-logo"
-                  src={media.university.src}
-                  alt={media.university.alt}
-                  width={media.university.width}
-                  height={media.university.height}
-                  loading="lazy"
-                />
-                <span className="mono">EDUCATION</span>
-                <strong>BSc in Artificial Intelligence</strong>
-                <span>
-                  FPT University, Da Nang · Sep 2023 — Early 2027 (expected)
-                </span>
-                <span>GPA: 8.8/10</span>
+
+              <div className="education-summary">
+                <h3>Education</h3>
+                <p>BSc in Artificial Intelligence · FPT University, Da Nang</p>
+                <p>Sep 2023 — Early 2027 (expected) · GPA 8.8/10</p>
               </div>
             </div>
           </div>

@@ -60,7 +60,7 @@ test("research-first order and all core evidence are visible by default", async 
   ).toBeVisible();
   await expect(page.locator(".honor-terms li")).toHaveCount(4);
   await expect(page.locator(".evaluation-axes > div")).toHaveCount(3);
-  await expect(page.locator(".experience-body ul")).toHaveCount(2);
+  await expect(page.locator(".experience-body ul")).toHaveCount(3);
   await expect(page.locator(".experience-body ul").nth(0).locator("li")).toHaveCount(2);
   await expect(page.locator(".experience-body ul").nth(1).locator("li")).toHaveCount(3);
   await expect(
@@ -82,12 +82,9 @@ test("research-first order and all core evidence are visible by default", async 
   await expect(
     page.getByRole("link", { name: "View Publications", exact: true }),
   ).toHaveAttribute("href", "#publications");
-  await expect(page.locator(".section-index")).toHaveText([
-    "01",
-    "02",
-    "03",
-    "04",
-    "05",
+  await expect(page.locator(".section-heading h2")).toHaveText([
+    "Publications.", "Experience & expertise.", "Honors & distinctions.",
+    "Featured research.", "Let’s connect.",
   ]);
   await expect(page.locator(".award-moments")).toContainText(
     "ACADEMIC MOMENTS",
@@ -157,8 +154,11 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
     .locator(".publication:not(.publication-spotlight) .figure-trigger")
     .all()) {
     const box = await figure.boundingBox();
-    expect(box!.height).toBeLessThanOrEqual(80);
-    expect(box!.width).toBeLessThanOrEqual(124);
+    const scale = await page.evaluate(() =>
+      Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1,
+    );
+    expect(box!.height).toBeLessThanOrEqual(80 * scale);
+    expect(box!.width).toBeLessThanOrEqual(124 * scale);
   }
 });
 

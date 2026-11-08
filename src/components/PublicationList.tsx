@@ -51,8 +51,9 @@ export function PublicationList() {
             label="RESEARCH & SELECTED CONTRIBUTIONS"
           >
             <p className="section-intro">
-              Methods and evidence from selected first-author work, followed by
-              the complete research record.
+              {publications.length} research works ·{" "}
+              {publications.filter((paper) => paper.role === "First author").length}{" "}
+              first-author contributions.
             </p>
           </SectionTitle>
         </Reveal>
@@ -94,23 +95,7 @@ export function PublicationList() {
                 className={`publication ${figure ? "has-figure" : ""} ${contribution ? "publication-spotlight" : ""}`}
                 key={p.id}
               >
-                <span className="publication-year mono">{p.year}</span>
                 <div className="publication-content">
-                  <div className="publication-meta">
-                    <span>{p.venue}</span>
-                    <span>{p.role}</span>
-                    {p.journalTier && (
-                      <span
-                        className="journal-tier"
-                        title="Journal classification listed in the supplied CV"
-                      >
-                        {p.journalTier}
-                      </span>
-                    )}
-                    {p.status && p.status !== "Published" && (
-                      <span className="publication-status">{p.status}</span>
-                    )}
-                  </div>
                   <h3>
                     {p.url ? (
                       <a
@@ -140,6 +125,21 @@ export function PublicationList() {
                       ))}
                     </p>
                   )}
+                  <div className="publication-meta">
+                    <span>{p.venue} · {p.year}</span>
+                    <span>{p.role}</span>
+                    {p.journalTier && (
+                      <span
+                        className="journal-tier"
+                        title="Journal classification listed in the supplied CV"
+                      >
+                        {p.journalTier}
+                      </span>
+                    )}
+                    {p.status && p.status !== "Published" && (
+                      <span className="publication-status">{p.status}</span>
+                    )}
+                  </div>
                   {p.highlight &&
                     (!contribution || p.highlight.includes("Award")) && (
                       <p className="publication-highlight">
@@ -149,16 +149,7 @@ export function PublicationList() {
                     )}
                   {contribution && (
                     <>
-                      <div className="contribution-story">
-                        <div>
-                          <p className="detail-label mono">RESEARCH PROBLEM</p>
-                          <p>{contribution.problem}</p>
-                        </div>
-                        <div>
-                          <p className="detail-label mono">CONTRIBUTION</p>
-                          <p>{contribution.method}</p>
-                        </div>
-                      </div>
+                      <p className="contribution-summary">{contribution.method}</p>
                       <ResearchResults
                         metrics={contribution.metrics}
                         className="contribution-metrics"
@@ -166,7 +157,7 @@ export function PublicationList() {
                       {(contribution.codeUrl || contribution.projectId) && (
                         <div className="contribution-links">
                           {contribution.projectId && (
-                            <a href={`#${contribution.projectId}`}>
+                            <a href={`#${contribution.projectId}`} aria-label="Explore EXAM_OCR">
                               Explore EXAM_OCR
                               <ArrowUpRight size={14} />
                             </a>

@@ -15,8 +15,7 @@ export function FeaturedProjects() {
             label="SELECTED PROJECTS"
           >
             <p className="section-intro">
-              Research questions, personal contributions, and the evidence so
-              far.
+              Selected systems, experiments, and deployment work.
             </p>
           </SectionTitle>
         </Reveal>
@@ -26,6 +25,12 @@ export function FeaturedProjects() {
               key={project.id}
               className={`project project-${project.id}`}
             >
+              {projectMedia[project.id] && (
+                <div className="project-gallery">
+                  <ResearchFigure image={projectMedia[project.id][0]} thumbnail />
+                </div>
+              )}
+              <div className="project-copy">
               <div className="project-top">
                 <p className="eyebrow">{project.category}</p>
                 <span className="project-status">
@@ -35,23 +40,11 @@ export function FeaturedProjects() {
               </div>
               <h3 id={`project-${project.id}`}>{project.title}</h3>
               <p className="project-problem">{project.problem}</p>
+              {project.metrics && (
+                <ResearchResults metrics={project.metrics} className="metrics" />
+              )}
               <div className="project-research">
-                <div className="project-approach">
-                  <p className="detail-label mono">APPROACH</p>
-                  <p>{project.method}</p>
-                  {project.optimization && (
-                    <>
-                      <p className="detail-label mono">
-                        INFERENCE OPTIMIZATION
-                      </p>
-                      <p>{project.optimization}</p>
-                    </>
-                  )}
-                </div>
-                <div>
-                  <p className="detail-label mono">MY CONTRIBUTION</p>
-                  <p>{project.contribution}</p>
-                </div>
+                <p>{project.contribution}</p>
               </div>
               {project.evaluation && (
                 <div className="evaluation-axes">
@@ -62,9 +55,6 @@ export function FeaturedProjects() {
                     </div>
                   ))}
                 </div>
-              )}
-              {project.metrics && (
-                <ResearchResults metrics={project.metrics} className="metrics" />
               )}
               {project.limitation && (
                 <p className="project-note">{project.limitation}</p>
@@ -88,11 +78,12 @@ export function FeaturedProjects() {
                   Related APWeb-WAIM paper <ArrowUpRight size={15} />
                 </a>
               )}
-              {projectMedia[project.id] && (
-                <div className="project-gallery">
-                  <ResearchFigure image={projectMedia[project.id][0]} />
-                </div>
-              )}
+              <details className="project-technical">
+                <summary>Technical details</summary>
+                <p>{project.method}</p>
+                {project.optimization && <p>{project.optimization}</p>}
+              </details>
+              </div>
             </Reveal>
           ))}
         </div>
