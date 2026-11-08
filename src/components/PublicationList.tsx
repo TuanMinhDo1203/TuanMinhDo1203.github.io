@@ -143,7 +143,7 @@ export function PublicationList() {
                   {p.highlight &&
                     (!contribution || p.highlight.includes("Award")) && (
                       <p className="publication-highlight">
-                        {p.highlight.includes("Award") && <Award size={13} />}{" "}
+                        {(p.highlight.includes("Award") || p.id === "dicom-preprocessing") && <Award size={13} />}{" "}
                         {p.highlight}
                       </p>
                     )}

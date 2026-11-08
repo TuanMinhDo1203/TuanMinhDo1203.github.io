@@ -74,6 +74,7 @@ export const publications: Publication[] = [
     venue: "APWeb-WAIM",
     year: 2026,
     role: "Co-author",
+    highlight: "Best Paper · Special Track",
   },
   {
     id: "lightweight-losses",
