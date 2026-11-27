@@ -83,7 +83,7 @@ export function PublicationList() {
           {filtered.length} publications shown
         </p>
         <div className="publication-list">
-          {filtered.map((p) => {
+          {filtered.map((p, index) => {
             const contribution = p.contribution;
             const figure = contribution
               ? selectedPublicationMedia[contribution.figureKey]
@@ -97,19 +97,24 @@ export function PublicationList() {
               >
                 <div className="publication-content">
                   <h3>
-                    {p.url ? (
-                      <a
-                        href={p.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Read ${p.title} — DOI / publisher`}
-                      >
-                        {p.title}
-                        <ArrowUpRight size={16} />
-                      </a>
-                    ) : (
-                      p.title
-                    )}
+                    <span className="publication-number" aria-hidden="true">
+                      {index + 1}.
+                    </span>
+                    <span>
+                      {p.url ? (
+                        <a
+                          href={p.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Read ${p.title} — DOI / publisher`}
+                        >
+                          {p.title}
+                          <ArrowUpRight size={16} />
+                        </a>
+                      ) : (
+                        p.title
+                      )}
+                    </span>
                   </h3>
                   {p.authors && (
                     <p className="publication-authors" aria-label="Authors">

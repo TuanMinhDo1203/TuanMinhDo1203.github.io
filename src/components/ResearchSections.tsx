@@ -9,7 +9,7 @@ export function HeroSection() {
       <div className="hero-copy">
         <h1 id="hero-name">Tuan Minh Do</h1>
         <p className="hero-identity">AI Research / Computer Vision</p>
-        <p className="hero-affiliation">AI undergraduate at FPT University, Da Nang</p>
+        <p className="hero-affiliation">AI Researcher at FPT QACI · AI undergraduate at FPT University, Da Nang</p>
         <p className="hero-summary">
           My research focuses on computer vision, low-light image enhancement,
           and efficient deep learning. I study reliable visual systems with an

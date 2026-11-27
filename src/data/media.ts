@@ -1,14 +1,14 @@
 import type { ResearchImage } from "../types/content";
 export const media = {
   portrait: {
-    src: "/research/portrait.webp",
-    fullSrc: "/research/originals/portrait.jpg",
-    sourceFile: "images/portrait.jpg",
+    src: "/research/avatar.png",
+    fullSrc: "/research/avatar.png",
+    sourceFile: "User-supplied avatar.png",
     title: "Tuan Minh Do",
     attribution: "Portrait supplied by Tuan Minh Do.",
-    width: 900,
-    height: 1200,
-    alt: "Tuan Minh Do outdoors beside a waterfront.",
+    width: 1792,
+    height: 2209,
+    alt: "Portrait of Tuan Minh Do in a white shirt.",
   },
   university: {
     src: "/research/fpt-university.png",

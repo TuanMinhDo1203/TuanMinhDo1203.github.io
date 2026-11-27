@@ -60,9 +60,9 @@ test("research-first order and all core evidence are visible by default", async 
   ).toBeVisible();
   await expect(page.locator(".honor-terms li")).toHaveCount(4);
   await expect(page.locator(".evaluation-axes > div")).toHaveCount(3);
-  await expect(page.locator(".experience-body ul")).toHaveCount(3);
+  await expect(page.locator(".experience-body ul")).toHaveCount(4);
   await expect(page.locator(".experience-body ul").nth(0).locator("li")).toHaveCount(2);
-  await expect(page.locator(".experience-body ul").nth(1).locator("li")).toHaveCount(3);
+  await expect(page.locator(".experience-body ul").nth(2).locator("li")).toHaveCount(3);
   await expect(
     page.locator("#publication-python-ocr .contribution-metrics"),
   ).toContainText("90.51%");

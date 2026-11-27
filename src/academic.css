@@ -401,3 +401,24 @@ main > .section { padding-block: var(--section-space); background: var(--bg); }
 /* Match the preferred 110% reading scale across the site. */
 html { zoom: 1.1; }
 body { min-width: 0; }
+
+/* Retain the supplied headshot's framing without cutting off hair or shoulders. */
+.hero .hero-portrait img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border: 3px solid var(--line);
+  border-radius: 8px;
+}
+
+.publication h3 {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5em;
+}
+.publication-number {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

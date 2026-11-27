@@ -15,7 +15,7 @@ export function ExperienceSection() {
           {experience.map((item) => (
             <Reveal className="experience-item" key={item.organization}>
               <div className="experience-identity">
-                <div className={`company-logo ${item.role === "Undergraduate AI Researcher" ? "university-research-logo" : ""}`}>
+                {item.logo && <div className={`company-logo ${item.role === "Undergraduate AI Researcher" ? "university-research-logo" : ""}`}>
                   <img
                     src={item.logo}
                     alt={item.organization}
@@ -23,17 +23,18 @@ export function ExperienceSection() {
                     height="80"
                     loading="lazy"
                   />
-                </div>
+                </div>}
                 <p className="mono">{item.period}</p>
                 <h3>{item.organization}</h3>
               </div>
               <div className="experience-body">
                 <h4>{item.role}</h4>
-                <ul>
+                {item.contributions.length === 0 && <p>{item.summary}</p>}
+                {item.contributions.length > 0 && <ul>
                   {item.contributions.map((text) => (
                     <li key={text}>{text}</li>
                   ))}
-                </ul>
+                </ul>}
               </div>
             </Reveal>
           ))}

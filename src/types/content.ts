@@ -76,7 +76,7 @@ export interface Experience {
   organization: string;
   role: string;
   period: string;
-  logo: string;
+  logo?: string;
   summary: string;
   contributions: string[];
   tags: string[];

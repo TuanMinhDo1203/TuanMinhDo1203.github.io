@@ -1,9 +1,21 @@
 import type { Experience } from "../types/content";
 export const experience: Experience[] = [
   {
+    organization: "FPT Quantum AI & Cyber Security Institute (QACI)",
+    logo: "/research/fpt-qaci.png",
+    role: "AI Researcher",
+    period: "Dec 2026 — Present",
+    summary: "Computer vision research in the Frontier Innovators Program.",
+    contributions: [
+      "Research in computer vision and advanced AI algorithms within the Frontier Innovators Program.",
+      "Research interests include open-vocabulary object detection, semi-supervised learning, and efficient deep learning.",
+    ],
+    tags: [],
+  },
+  {
     organization: "FPT Software",
     role: "AI Engineer Intern",
-    period: "Sep 2026 — Present",
+    period: "Sep 2026 — Nov 2026",
     logo: "/research/fpt-software.png",
     summary:
       "Connecting enterprise applications with document AI and assisted workflows.",
