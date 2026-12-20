@@ -1,15 +1,35 @@
+import { FileDown } from "lucide-react";
 import { profile } from "../data/site";
 import { media } from "../data/media";
+import { SocialIcon } from "./SocialIcon";
 
 function ProfileLinks() {
   return (
     <div className="profile-links" aria-label="Professional profiles and email">
-      {profile.email && <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>Email</a>}
-      {profile.cv && <a href={profile.cv} download>Download CV</a>}
-      <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+      {profile.email && (
+        <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
+          <SocialIcon name="email" /> Email
+        </a>
+      )}
+      {profile.cv && (
+        <a href={profile.cv} download>
+          <FileDown size={16} aria-hidden="true" /> Download CV
+        </a>
+      )}
+      <a href={profile.github} target="_blank" rel="noreferrer">
+        <SocialIcon name="github" /> GitHub
+      </a>
       {profile.scholar && <a href={profile.scholar}>Google Scholar</a>}
-      {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
-      {profile.orcid && <a href={profile.orcid} target="_blank" rel="noreferrer">ORCID</a>}
+      {profile.linkedin && (
+        <a href={profile.linkedin} target="_blank" rel="noreferrer">
+          <SocialIcon name="linkedin" /> LinkedIn
+        </a>
+      )}
+      {profile.orcid && (
+        <a href={profile.orcid} target="_blank" rel="noreferrer">
+          <SocialIcon name="orcid" /> ORCID
+        </a>
+      )}
     </div>
   );
 }

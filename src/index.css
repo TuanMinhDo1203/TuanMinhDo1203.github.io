@@ -51,7 +51,9 @@ h4 { font-size: 15px; }
 .hero h1 { margin-bottom: 9px; }
 .hero-affiliation { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
 .hero-portrait img { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center; border-radius: 6px; border: 1px solid var(--line); }
-.profile-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 5px; margin-top: 16px; font-size: 14px; }
+.profile-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 16px; row-gap: 6px; margin-top: 16px; font-size: 14px; }
+.profile-links a { display: inline-flex; align-items: center; gap: 6px; }
+.profile-links svg { flex-shrink: 0; }
 .section { padding-block: 29px; }
 main > .section:not(.container) > .container, main > .section.container { border-top: 1px solid var(--line); }
 main > .section:not(.container) { padding-block: 0; }
