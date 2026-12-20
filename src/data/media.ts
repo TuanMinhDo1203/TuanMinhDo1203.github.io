@@ -171,6 +171,62 @@ export const publicationMedia: Record<string, ResearchImage> = {
       caption:
         "Hybrid deep learning and machine learning classification workflow",
     },
+  "Impact of DICOM Preprocessing Strategies on Chest X-ray Abnormality Detection":
+    {
+      src: "/research/dicom-preprocessing.png",
+      fullSrc: "/research/originals/qualitative_results.png",
+      sourceFile: "qualitative_results.png",
+      title: "DICOM preprocessing qualitative results",
+      attribution:
+        "Qualitative detection figure supplied by Tuan Minh Do for the APWeb-WAIM 2026 paper.",
+      width: 2069,
+      height: 702,
+      alt: "Comparison of chest X-ray abnormality detection showing Ground Truth, Raw Min-Max prediction, and Raw+VOI+Percentile prediction.",
+      caption:
+        "Ground Truth vs. Raw Min-Max vs. Raw+VOI+Percentile chest X-ray detection",
+    },
+  "Robustness and Vietnamese-Specific OCR Error Analysis on Receipt Images":
+    {
+      src: "/research/vietnamese-receipt-ocr.png",
+      fullSrc: "/research/originals/qualitative_blur_lv3_example.png",
+      sourceFile: "qualitative_blur_lv3_example.png",
+      title: "Vietnamese receipt OCR blur robustness example",
+      attribution:
+        "Qualitative OCR comparison supplied by Tuan Minh Do for the MISNC 2026 paper.",
+      width: 1192,
+      height: 534,
+      alt: "Blurred Vietnamese receipt text example comparing VietOCR, PaddleOCR, Tesseract-vie, EasyOCR, and DocTR predictions with CER and WER scores.",
+      caption:
+        "Qualitative blur (lv3) comparison across five OCR engines with CER/WER",
+    },
+  "Comparative Study of Deep Learning Architectures for Water Level Forecasting in the Red River":
+    {
+      src: "/research/red-river-forecasting.png",
+      fullSrc: "/research/originals/Visual_compare.png",
+      sourceFile: "Visual_compare.png",
+      title: "Red River water level forecasting comparison",
+      attribution:
+        "Forecasting comparison plot supplied by Tuan Minh Do for the MEDES 2025 paper.",
+      width: 989,
+      height: 590,
+      alt: "Line plot comparing Ground Truth water levels (cm) across time steps against GRU, LSTM, Attention, MA, and Transformer predictions.",
+      caption:
+        "Predicted vs. ground-truth water level curves across five architectures",
+    },
+  "Comparative Analysis of Loss Functions in Deep Learning Models for Water Level Forecasting":
+    {
+      src: "/research/forecasting-losses.png",
+      fullSrc: "/research/originals/pipeline.png",
+      sourceFile: "pipeline.png",
+      title: "Water level forecasting loss-function evaluation pipeline",
+      attribution:
+        "Experimental pipeline diagram supplied by Tuan Minh Do for the ICAIDES 2025 paper.",
+      width: 1151,
+      height: 401,
+      alt: "Workflow diagram showing raw data split, preprocessing, sequence generation, training GRU/LSTM/Attention/MA/Transformer with MSE/Huber/MAE/Elastic/Logcosh losses, and evaluation.",
+      caption:
+        "Experimental workflow evaluating five loss functions across five deep learning architectures",
+    },
 };
 
 // Project imagery is explicitly identified as implementation context, not a paper figure.

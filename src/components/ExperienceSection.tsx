@@ -7,7 +7,7 @@ export function ExperienceSection() {
         <Reveal>
           <SectionTitle
             index="02"
-            title="Experience & expertise."
+            title="Experience"
             label="RESEARCH IN PRACTICE"
           />
         </Reveal>

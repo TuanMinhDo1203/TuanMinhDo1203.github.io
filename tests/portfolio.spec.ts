@@ -29,11 +29,12 @@ test("research-first order and all core evidence are visible by default", async 
       .evaluateAll((sections) => sections.map((s) => s.id)),
   ).toEqual([
     "home",
-    "research",
+    "news",
     "publications",
-    "experience",
-    "honors",
     "projects",
+    "experience",
+    "education",
+    "honors",
     "contact",
   ]);
   await expect(page.locator(".honor-card")).toHaveCount(6);
@@ -80,15 +81,12 @@ test("research-first order and all core evidence are visible by default", async 
   await expect(page.locator(".expertise-card")).toHaveCount(4);
   await expect(page.locator("main")).not.toContainText("TOEFL");
   await expect(
-    page.getByRole("link", { name: "View Publications", exact: true }),
+    page.getByRole("link", { name: "Publications", exact: true }),
   ).toHaveAttribute("href", "#publications");
   await expect(page.locator(".section-heading h2")).toHaveText([
-    "Publications.", "Experience & expertise.", "Honors & distinctions.",
-    "Featured research.", "Let’s connect.",
+    "Research & publications", "Research projects", "Experience", "Honors & distinctions",
   ]);
-  await expect(page.locator(".award-moments")).toContainText(
-    "ACADEMIC MOMENTS",
-  );
+  await expect(page.locator(".award-gallery .research-figure")).toHaveCount(5);
   await expect(page.locator(".project-edge")).not.toContainText(
     "The supplied CV documents",
   );
@@ -141,14 +139,15 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
     await page.getByRole("button", { name: filter, exact: true }).click();
     await expect(entries).toHaveCount(count);
     await expect(page.locator(".publication-toolbar")).toContainText(
-      String(count).padStart(2, "0") + " ENTRIES",
+      `${count} publications`,
     );
   }
   await expect(
     page.locator('.publication a[href^="https://doi.org/"]'),
   ).toHaveCount(7);
-  await expect(page.locator(".publication details")).toHaveCount(0);
-  await expect(page.locator(".publication .figure-thumbnail")).toHaveCount(3);
+  await expect(page.locator(".publication details")).toHaveCount(2);
+  await expect(page.locator(".publication details[open]")).toHaveCount(0);
+  await expect(page.locator(".publication .figure-thumbnail")).toHaveCount(7);
   await expect(page.locator(".publication-spotlight")).toHaveCount(2);
   for (const figure of await page
     .locator(".publication:not(.publication-spotlight) .figure-trigger")
@@ -158,7 +157,7 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
       Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1,
     );
     expect(box!.height).toBeLessThanOrEqual(80 * scale);
-    expect(box!.width).toBeLessThanOrEqual(124 * scale);
+    expect(box!.width).toBeLessThanOrEqual(132 * scale);
   }
 });
 
@@ -275,7 +274,7 @@ test("both CV downloads and local figure resources work in production", async ({
     await expect(image).toHaveCount(1);
     expect(await image.evaluate((el) => !el.closest("details"))).toBe(true);
   }
-  await expect(page.locator(".award-gallery .research-figure")).toHaveCount(4);
+  await expect(page.locator(".award-gallery .research-figure")).toHaveCount(5);
   await expect(
     page.locator('#honors img[src="/research/top100.webp"]'),
   ).toHaveCount(1);
@@ -338,6 +337,9 @@ test("selected paper contributions, social links, and cross-links survive filter
       page.locator("#publication-red-river-forecasting"),
     ).toBeFocused();
   }
+  await expect(ocr.locator(".contribution-metrics")).toBeHidden();
+  await ocr.locator("summary").click();
+  await expect(ocr.locator(".contribution-metrics")).toBeVisible();
   await ocr
     .getByRole("link", { name: "Explore EXAM_OCR", exact: true })
     .click();

@@ -29,7 +29,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <a className="brand" href="#home" aria-label="Tuan Minh Do home">
-          tm<span>.</span>
+          Tuan Minh Do
 
         </a>
         <nav aria-label="Main navigation" className="desktop-nav">

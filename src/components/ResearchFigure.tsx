@@ -1,4 +1,3 @@
-import { Expand } from "lucide-react";
 import type { ResearchImage } from "../types/content";
 import { useFigureViewer } from "./figureContext";
 export function ResearchFigure({
@@ -30,15 +29,8 @@ export function ResearchFigure({
           loading="lazy"
           decoding="async"
         />
-        <span className="figure-expand" aria-hidden="true">
-          <Expand size={16} />
-        </span>
       </button>
-      {thumbnail ? (
-        <figcaption>View figure</figcaption>
-      ) : (
-        image.caption && <figcaption>{image.caption}</figcaption>
-      )}
+      {!thumbnail && image.caption && <figcaption>{image.caption}</figcaption>}
     </figure>
   );
 }

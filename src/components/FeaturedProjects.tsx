@@ -11,7 +11,7 @@ export function FeaturedProjects() {
         <Reveal>
           <SectionTitle
             index="04"
-            title="Featured research."
+            title="Research projects"
             label="SELECTED PROJECTS"
           >
             <p className="section-intro">
@@ -59,24 +59,28 @@ export function FeaturedProjects() {
               {project.limitation && (
                 <p className="project-note">{project.limitation}</p>
               )}
-              {project.url && (
-                <a
-                  href={project.url}
-                  className="inline-link"
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View ${project.title} repository on GitHub`}
-                >
-                  GitHub repository <ArrowUpRight size={16} />
-                </a>
-              )}
-              {project.id === "ocr" && (
-                <a
-                  className="inline-link project-publication-link"
-                  href="#publication-python-ocr"
-                >
-                  Related APWeb-WAIM paper <ArrowUpRight size={15} />
-                </a>
+              {(project.url || project.id === "ocr") && (
+                <div className="project-links">
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      className="inline-link"
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`View ${project.title} repository on GitHub`}
+                    >
+                      GitHub repository <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                  {project.id === "ocr" && (
+                    <a
+                      className="inline-link project-publication-link"
+                      href="#publication-python-ocr"
+                    >
+                      Related APWeb-WAIM paper <ArrowUpRight size={15} />
+                    </a>
+                  )}
+                </div>
               )}
               <details className="project-technical">
                 <summary>Technical details</summary>

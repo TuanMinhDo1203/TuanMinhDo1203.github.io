@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Award } from "lucide-react";
 import { publications } from "../data/publications";
 import { publicationMedia, selectedPublicationMedia } from "../data/media";
 import { ResearchResults } from "./ResearchResults";
@@ -47,19 +46,13 @@ export function PublicationList() {
         <Reveal>
           <SectionTitle
             index="01"
-            title="Publications."
+            title="Research & publications"
             label="RESEARCH & SELECTED CONTRIBUTIONS"
-          >
-            <p className="section-intro">
-              {publications.length} research works ·{" "}
-              {publications.filter((paper) => paper.role === "First author").length}{" "}
-              first-author contributions.
-            </p>
-          </SectionTitle>
+          />
         </Reveal>
         <div className="publication-toolbar">
           <span className="mono">
-            {String(filtered.length).padStart(2, "0")} ENTRIES
+            {filtered.length} {filtered.length === 1 ? "publication" : "publications"}
           </span>
           <div
             className="filters"
@@ -83,7 +76,7 @@ export function PublicationList() {
           {filtered.length} publications shown
         </p>
         <div className="publication-list">
-          {filtered.map((p, index) => {
+          {filtered.map((p) => {
             const contribution = p.contribution;
             const figure = contribution
               ? selectedPublicationMedia[contribution.figureKey]
@@ -97,24 +90,18 @@ export function PublicationList() {
               >
                 <div className="publication-content">
                   <h3>
-                    <span className="publication-number" aria-hidden="true">
-                      {index + 1}.
-                    </span>
-                    <span>
-                      {p.url ? (
-                        <a
-                          href={p.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={`Read ${p.title} — DOI / publisher`}
-                        >
-                          {p.title}
-                          <ArrowUpRight size={16} />
-                        </a>
-                      ) : (
-                        p.title
-                      )}
-                    </span>
+                    {p.url ? (
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Read ${p.title} — DOI / publisher`}
+                      >
+                        {p.title}
+                      </a>
+                    ) : (
+                      p.title
+                    )}
                   </h3>
                   {p.authors && (
                     <p className="publication-authors" aria-label="Authors">
@@ -132,7 +119,7 @@ export function PublicationList() {
                   )}
                   <div className="publication-meta">
                     <span>{p.venue} · {p.year}</span>
-                    <span>{p.role}</span>
+                    {!p.authors && <span>{p.role}</span>}
                     {p.journalTier && (
                       <span
                         className="journal-tier"
@@ -144,16 +131,13 @@ export function PublicationList() {
                     {p.status && p.status !== "Published" && (
                       <span className="publication-status">{p.status}</span>
                     )}
-                  </div>
-                  {p.highlight &&
-                    (!contribution || p.highlight.includes("Award")) && (
-                      <p className="publication-highlight">
-                        {(p.highlight.includes("Award") || p.id === "dicom-preprocessing") && <Award size={13} />}{" "}
-                        {p.highlight}
-                      </p>
+                    {p.highlight && (!contribution || p.highlight.includes("Award")) && (
+                      <span className="publication-highlight">{p.highlight}</span>
                     )}
+                  </div>
                   {contribution && (
-                    <>
+                    <details className="publication-details">
+                      <summary>Research details</summary>
                       <p className="contribution-summary">{contribution.method}</p>
                       <ResearchResults
                         metrics={contribution.metrics}
@@ -163,8 +147,7 @@ export function PublicationList() {
                         <div className="contribution-links">
                           {contribution.projectId && (
                             <a href={`#${contribution.projectId}`} aria-label="Explore EXAM_OCR">
-                              Explore EXAM_OCR
-                              <ArrowUpRight size={14} />
+                              Project
                             </a>
                           )}
                           {contribution.codeUrl && (
@@ -174,13 +157,12 @@ export function PublicationList() {
                               rel="noreferrer"
                               aria-label={`View implementation code for ${p.title}`}
                             >
-                              Implementation code
-                              <ArrowUpRight size={14} />
+                              Code
                             </a>
                           )}
                         </div>
                       )}
-                    </>
+                    </details>
                   )}
                 </div>
                 {figure && (

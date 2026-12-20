@@ -8,11 +8,12 @@ export const profile: Profile = {
   cv: "/DoTuanMinh_CV.pdf",
 };
 export const navigation = [
-  "Research",
+  "News",
   "Publications",
-  "Experience",
-  "Honors",
   "Projects",
+  "Experience",
+  "Education",
+  "Honors",
   "Contact",
 ];
 export const pillars = [

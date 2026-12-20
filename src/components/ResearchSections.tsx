@@ -1,153 +1,98 @@
-import { SocialIcon } from "./SocialIcon";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { profile } from "../data/site";
 import { media } from "../data/media";
-import { Reveal, SectionTitle } from "./SectionLayout";
+
+function ProfileLinks() {
+  return (
+    <div className="profile-links" aria-label="Professional profiles and email">
+      {profile.email && <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>Email</a>}
+      {profile.cv && <a href={profile.cv} download>Download CV</a>}
+      <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+      {profile.scholar && <a href={profile.scholar}>Google Scholar</a>}
+      {profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+      {profile.orcid && <a href={profile.orcid} target="_blank" rel="noreferrer">ORCID</a>}
+    </div>
+  );
+}
+
 export function HeroSection() {
   return (
     <section id="home" className="hero container" aria-labelledby="hero-name">
       <div className="hero-copy">
-        <h1 id="hero-name">Tuan Minh Do</h1>
-        <p className="hero-identity">AI Research / Computer Vision</p>
-        <p className="hero-affiliation">AI Researcher at FPT QACI · AI undergraduate at FPT University, Da Nang</p>
-        <p className="hero-summary">
-          My research focuses on computer vision, low-light image enhancement,
-          and efficient deep learning. I study reliable visual systems with an
-          emphasis on practical deployment.
+        <div className="hero-heading">
+          <h1 id="hero-name">{profile.name}</h1>
+          <p className="hero-affiliation">AI Researcher, FPT QACI · AI undergraduate, FPT University</p>
+        </div>
+        <p>
+          I am an AI researcher at FPT Quantum AI & Cyber Security Institute
+          (QACI), mentored by{" "}
+          <a
+            href="https://sites.google.com/site/mtanpham89/home"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Minh-Tan Pham
+          </a>
+          , and an Artificial Intelligence undergraduate at FPT University, Da
+          Nang, where I conduct academic research under the guidance of
+          Thi-Thu-Hong Phan.
         </p>
-        <div className="hero-buttons">
-          <a href="#publications" className="button primary">
-            View Publications <ArrowDown size={16} />
-          </a>
-          {profile.cv && (
-            <a href={profile.cv} download className="button text-button">
-              Download CV <ArrowDown size={16} />
-            </a>
-          )}
-        </div>
-        <div className="hero-socials" aria-label="Professional profiles and email">
-          <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-            <SocialIcon name="github" /> GitHub
-          </a>
-          {profile.email && (
-            <a href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
-              <SocialIcon name="email" /> Email
-            </a>
-          )}
-          {profile.linkedin && (
-            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <SocialIcon name="linkedin" /> LinkedIn
-            </a>
-          )}
-          {profile.orcid && (
-            <a href={profile.orcid} target="_blank" rel="noreferrer" aria-label="ORCID">
-              <SocialIcon name="orcid" /> ORCID
-            </a>
-          )}
-        </div>
+        <p id="research">
+          My research interests include computer vision, low-light image
+          enhancement, open-vocabulary object detection, semi-supervised
+          learning, document intelligence, and efficient deep learning.
+          I study reliable visual systems with an emphasis on practical deployment.
+        </p>
+        <ProfileLinks />
       </div>
       <div className="hero-portrait">
-        <img
-          src={media.portrait.src}
-          alt="Tuan Minh Do"
-          width={media.portrait.width}
-          height={media.portrait.height}
-          fetchPriority="high"
-        />
+        <img src={media.portrait.src} alt="Tuan Minh Do" width={media.portrait.width}
+          height={media.portrait.height} fetchPriority="high" />
       </div>
     </section>
   );
 }
-export function ResearchFocus() {
-  // Keep existing navigation and fragment URLs without repeating the introduction.
+
+export function NewsSection() {
   return (
-    <section id="research" className="sr-only" aria-labelledby="research-focus-title">
-      <h2 id="research-focus-title">Research focus</h2>
-      <p>Computer vision, low-light image enhancement, and efficient deep learning.</p>
+    <section id="news" className="section container">
+      <h2>News</h2>
+      <ul className="news-list">
+        <li><time>Dec 2026</time><span>Joined FPT QACI as an AI Researcher in the Frontier Innovators Program.</span></li>
+        <li><time>2026</time><span>Received the <a href="#publication-python-ocr">3rd Best Research Paper Award at APWeb-WAIM</a>.</span></li>
+        <li><time>2026</time><span>Received the 1st Runner-up Presentation Award at SoICT Summer School on Edge AI.</span></li>
+        <li><time>2025</time><span>Received the <a href="#publication-red-river-forecasting">Best Paper Award at MEDES</a>.</span></li>
+      </ul>
     </section>
   );
 }
+
+export function EducationSection() {
+  return (
+    <section id="education" className="section container">
+      <h2>Education</h2>
+      <div className="education-summary">
+        <strong>BSc in Artificial Intelligence · FPT University, Da Nang</strong>
+        <p>Sep 2023 — Early 2027 (expected) · GPA 8.8/10</p>
+      </div>
+    </section>
+  );
+}
+
 export function AboutSection() {
   return (
-    <section id="contact" className="section contact-section">
-      <div className="container">
-        <Reveal>
-          <SectionTitle
-            index="05"
-            title="Let’s connect."
-            label="CONTACT"
-          />
-          <div className="contact-grid">
-            <div>
-              <a
-                className="button primary"
-                href={profile.github}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Connect on GitHub <ArrowUpRight size={17} />
-              </a>
-              <div className="optional-links">
-                {profile.email && (
-                  <a
-                    href={`mailto:${profile.email}`}
-                    aria-label={`Email ${profile.email}`}
-                  >
-                    {profile.email}
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
-                {profile.scholar && (
-                  <a href={profile.scholar}>Google Scholar</a>
-                )}
-                {profile.linkedin && (
-                  <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                    LinkedIn
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
-                {profile.orcid && (
-                  <a href={profile.orcid} target="_blank" rel="noreferrer" aria-label="ORCID">
-                    ORCID
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
-                {profile.cv && (
-                  <a href={profile.cv} download>
-                    Download CV <ArrowDown size={14} />
-                  </a>
-                )}
-              </div>
-            </div>
-            <div className="about-copy">
-              <p>
-                I’m building toward a career in AI research and engineering,
-                with an emphasis on careful experimentation and efficient
-                systems.
-              </p>
-
-              <div className="education-summary">
-                <h3>Education</h3>
-                <p>BSc in Artificial Intelligence · FPT University, Da Nang</p>
-                <p>Sep 2023 — Early 2027 (expected) · GPA 8.8/10</p>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-      </div>
+    <section id="contact" className="section container">
+      <h2>Contact</h2>
+      <p><a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+      <ProfileLinks />
     </section>
   );
 }
+
 export function SiteFooter() {
   return (
     <footer className="container footer">
-      <a className="footer-brand" href="#home">
-        Tuan Minh Do<span>.</span>
-      </a>
-      <span>© {2026} Tuan Minh Do · Research, made visible.</span>
-      <a href="#home">
-        Back to top <ArrowRight size={15} className="back-arrow" />
-      </a>
+      <span>© 2026 Tuan Minh Do</span>
+      <a href="#home">Back to top ↑</a>
     </footer>
   );
 }
