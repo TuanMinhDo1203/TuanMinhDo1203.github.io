@@ -57,10 +57,11 @@ export function HeroSection() {
           Thi-Thu-Hong Phan.
         </p>
         <p id="research">
-          My research interests include computer vision, low-light image
-          enhancement, open-vocabulary object detection, semi-supervised
-          learning, document intelligence, and efficient deep learning.
-          I study reliable visual systems with an emphasis on practical deployment.
+          My research interests include computer vision, embodied AI and
+          autonomous aerial systems, model evaluation and benchmarking,
+          low-light image enhancement, document intelligence, and efficient
+          deep learning. I study reliable visual and intelligent systems with
+          an emphasis on practical deployment.
         </p>
         <ProfileLinks />
       </div>

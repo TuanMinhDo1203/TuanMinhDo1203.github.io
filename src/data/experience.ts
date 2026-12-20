@@ -5,10 +5,10 @@ export const experience: Experience[] = [
     logo: "/research/fpt-qaci.png",
     role: "AI Researcher",
     period: "Dec 2026 — Present",
-    summary: "Computer vision research in the Frontier Innovators Program, mentored by Minh-Tan Pham.",
+    summary: "Embodied AI and computer vision research in the Frontier Innovators Program, mentored by Minh-Tan Pham.",
     contributions: [
-      "Research in computer vision and advanced AI algorithms within the Frontier Innovators Program under the mentorship of Minh-Tan Pham.",
-      "Research interests include open-vocabulary object detection, semi-supervised learning, and efficient deep learning.",
+      "Conduct research on embodied AI and evaluation methodologies for autonomous aerial systems within the Frontier Innovators Program under the mentorship of Minh-Tan Pham.",
+      "Explore reliable visual understanding, agent benchmarking, and efficient deep learning in complex environments.",
     ],
     tags: [],
   },
