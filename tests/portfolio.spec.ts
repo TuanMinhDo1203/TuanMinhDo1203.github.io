@@ -64,12 +64,6 @@ test("research-first order and all core evidence are visible by default", async 
   await expect(page.locator(".experience-body ul")).toHaveCount(4);
   await expect(page.locator(".experience-body ul").nth(0).locator("li")).toHaveCount(2);
   await expect(page.locator(".experience-body ul").nth(2).locator("li")).toHaveCount(3);
-  await expect(
-    page.locator("#publication-python-ocr .contribution-metrics"),
-  ).toContainText("90.51%");
-  await expect(
-    page.locator("#publication-python-ocr .contribution-metrics"),
-  ).toContainText("27.01%");
   await expect(page.locator(".metrics")).toContainText("81.7 → 23.4s");
   expect(
     await page
@@ -145,8 +139,7 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
   await expect(
     page.locator('.publication a[href^="https://doi.org/"]'),
   ).toHaveCount(7);
-  await expect(page.locator(".publication details")).toHaveCount(2);
-  await expect(page.locator(".publication details[open]")).toHaveCount(0);
+  await expect(page.locator(".publication details")).toHaveCount(0);
   await expect(page.locator(".publication .figure-thumbnail")).toHaveCount(7);
   await expect(page.locator(".publication-spotlight")).toHaveCount(2);
   for (const figure of await page
@@ -311,12 +304,6 @@ test("selected paper contributions, social links, and cross-links survive filter
   await expect(ocr.locator(".publication-status")).toHaveCount(0);
   await expect(cpga.locator(".publication-status")).toHaveCount(0);
   await expect(page.locator(".selected-contribution-label")).toHaveCount(0);
-  await expect(ocr.locator(".contribution-metrics")).toContainText("90.51%");
-  await expect(ocr.locator(".contribution-metrics")).toContainText("27.01%");
-  await expect(ocr.locator(".contribution-metrics")).not.toContainText("23.4");
-  await expect(cpga.locator(".contribution-metrics")).toContainText(
-    "14.75 → 20.09 dB",
-  );
   await expect(page.locator(".contribution-context")).toHaveCount(0);
   for (const figure of await page
     .locator(".contribution-preview .figure-trigger")
@@ -337,13 +324,6 @@ test("selected paper contributions, social links, and cross-links survive filter
       page.locator("#publication-red-river-forecasting"),
     ).toBeFocused();
   }
-  await expect(ocr.locator(".contribution-metrics")).toBeHidden();
-  await ocr.locator("summary").click();
-  await expect(ocr.locator(".contribution-metrics")).toBeVisible();
-  await ocr
-    .getByRole("link", { name: "Explore EXAM_OCR", exact: true })
-    .click();
-  await expect(page).toHaveURL(/#project-ocr$/);
   await page.locator(".project-publication-link").click();
   await expect(ocr).toBeFocused();
   await expect(

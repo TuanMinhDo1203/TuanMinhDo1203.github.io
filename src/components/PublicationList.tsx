@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { publications } from "../data/publications";
 import { publicationMedia, selectedPublicationMedia } from "../data/media";
-import { ResearchResults } from "./ResearchResults";
 import { ResearchFigure } from "./ResearchFigure";
 import { SectionTitle, Reveal } from "./SectionLayout";
 export function PublicationList() {
@@ -135,35 +134,6 @@ export function PublicationList() {
                       <span className="publication-highlight">{p.highlight}</span>
                     )}
                   </div>
-                  {contribution && (
-                    <details className="publication-details">
-                      <summary>Research details</summary>
-                      <p className="contribution-summary">{contribution.method}</p>
-                      <ResearchResults
-                        metrics={contribution.metrics}
-                        className="contribution-metrics"
-                      />
-                      {(contribution.codeUrl || contribution.projectId) && (
-                        <div className="contribution-links">
-                          {contribution.projectId && (
-                            <a href={`#${contribution.projectId}`} aria-label="Explore EXAM_OCR">
-                              Project
-                            </a>
-                          )}
-                          {contribution.codeUrl && (
-                            <a
-                              href={contribution.codeUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              aria-label={`View implementation code for ${p.title}`}
-                            >
-                              Code
-                            </a>
-                          )}
-                        </div>
-                      )}
-                    </details>
-                  )}
                 </div>
                 {figure && (
                   <ResearchFigure

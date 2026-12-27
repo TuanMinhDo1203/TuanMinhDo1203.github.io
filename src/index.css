@@ -83,11 +83,7 @@ main > .section:not(.container) > .container { padding-block: 29px; }
 .publication-status { font-weight: 600; color: var(--ink); }
 .publication-highlight { color: #886026; font-weight: 500; }
 :root[data-theme="dark"] .publication-highlight { color: #e4bf85; }
-.publication-details { margin-top: 4px; font-size: 12px; }
-.publication-details summary { width: fit-content; font-size: 12px; }
-.publication-details .contribution-summary { font-size: 13px; }
-.publication-details .research-results, .publication-details .contribution-links { font-size: 13px; }
-.contribution-summary, .project-problem, .project-research, .project-note { font-size: 15px; margin: 7px 0; }
+.project-problem, .project-research, .project-note { font-size: 15px; margin: 7px 0; }
 .contribution-links, .project-links { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 8px; font-size: 14px; }
 .inline-link { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; font-size: 14px; }
 .contribution-links .inline-link, .project-links .inline-link { margin-top: 0; }
