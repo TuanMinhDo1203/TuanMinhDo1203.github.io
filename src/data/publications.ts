@@ -94,15 +94,6 @@ export const publications: Publication[] = [
     highlight: "Best Paper · Special Track",
   },
   {
-    id: "lightweight-losses",
-    title:
-      "Understanding Loss Function Behavior Across Lightweight Low-Light Image Enhancement Architectures",
-    venue: "EIDT-SIMC",
-    year: 2026,
-    role: "First author",
-    status: "Accepted",
-  },
-  {
     id: "vietnamese-receipt-ocr",
     ...verifiedPublications["vietnamese-receipt-ocr"],
     url: "https://doi.org/10.1007/978-3-032-33384-1_42",
@@ -111,6 +102,15 @@ export const publications: Publication[] = [
     venue: "MISNC",
     year: 2026,
     role: "First author",
+  },
+  {
+    id: "lightweight-losses",
+    title:
+      "Understanding Loss Function Behavior Across Lightweight Low-Light Image Enhancement Architectures",
+    venue: "EIDT-SIMC",
+    year: 2026,
+    role: "First author",
+    status: "Accepted",
   },
   {
     id: "red-river-forecasting",
