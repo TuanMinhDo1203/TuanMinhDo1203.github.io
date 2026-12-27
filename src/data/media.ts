@@ -17,8 +17,8 @@ export const media = {
     title: "FPT University",
     attribution:
       "University logo supplied by Tuan Minh Do; education affiliation from the CV.",
-    width: 554,
-    height: 554,
+    width: 447,
+    height: 188,
     alt: "FPT University",
   },
   top100: {

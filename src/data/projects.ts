@@ -4,13 +4,25 @@ export const projects: Project[] = [
     id: "lowlight",
     title: "Detector-aware lightweight low-light image enhancement",
     category: "FPT UNIVERSITY · CAPSTONE RESEARCH",
-    status: "In development",
+    status: "Capstone defended · Manuscript in preparation",
     problem:
-      "How can low-light image enhancement improve downstream detection while remaining computationally efficient?",
+      "How can low-light image enhancement improve downstream object detection while remaining computationally efficient and preserving a frozen bright-domain detector?",
     method:
-      "Exploring Retinexformer, lightweight architectures, knowledge distillation / PKD, and detector-aware optimization.",
+      "Evaluated Retinexformer, lightweight architectures, feature-level alignment, knowledge distillation / PKD, and detector-aware optimization on the LOD benchmark under a frozen bright-domain YOLO11n detector (seed 42), alongside detector adaptation baselines.",
     contribution:
-      "Studying detector-aware optimization and distillation across restoration quality, detection accuracy, and computational cost.",
+      "Completed undergraduate capstone defense demonstrating that a detector-aware enhancement pipeline improves frozen-detector performance on dark RGB inputs to match a raw-dark retrained detector on LOD, without retraining the detector.",
+    metrics: [
+      {
+        value: "23.28 → 50.24%",
+        label: "AP50–95",
+        note: "LOD · frozen YOLO11n · seed 42",
+      },
+      {
+        value: "36.15 → 74.84%",
+        label: "AP50",
+        note: "LOD · frozen YOLO11n · seed 42",
+      },
+    ],
     evaluation: [
       { label: "Enhancement quality", metrics: "PSNR · SSIM · LPIPS" },
       { label: "Detection performance", metrics: "mAP" },
@@ -19,7 +31,8 @@ export const projects: Project[] = [
         metrics: "Parameters · MACs · Inference latency",
       },
     ],
-    limitation: "Ongoing evaluation; final benchmark results are pending.",
+    limitation:
+      "Undergraduate capstone defense completed; manuscript preparation and follow-up analyses are ongoing.",
     tags: ["Image restoration", "Knowledge distillation", "Efficient vision"],
   },
   {

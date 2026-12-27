@@ -19,7 +19,11 @@ function ProfileLinks() {
       <a href={profile.github} target="_blank" rel="noreferrer">
         <SocialIcon name="github" /> GitHub
       </a>
-      {profile.scholar && <a href={profile.scholar}>Google Scholar</a>}
+      {profile.scholar && (
+        <a href={profile.scholar} target="_blank" rel="noreferrer">
+          <SocialIcon name="scholar" /> Google Scholar
+        </a>
+      )}
       {profile.linkedin && (
         <a href={profile.linkedin} target="_blank" rel="noreferrer">
           <SocialIcon name="linkedin" /> LinkedIn
@@ -40,7 +44,7 @@ export function HeroSection() {
       <div className="hero-copy">
         <div className="hero-heading">
           <h1 id="hero-name">{profile.name}</h1>
-          <p className="hero-affiliation">AI Researcher, FPT QACI · AI undergraduate, FPT University</p>
+          <p className="hero-affiliation">AI Researcher, FPT QACI</p>
         </div>
         <p>
           I am an AI researcher at FPT Quantum AI & Cyber Security Institute
@@ -57,11 +61,11 @@ export function HeroSection() {
           Thi-Thu-Hong Phan.
         </p>
         <p id="research">
-          My research interests include computer vision, embodied AI and
-          autonomous aerial systems, model evaluation and benchmarking,
-          low-light image enhancement, document intelligence, and efficient
-          deep learning. I study reliable visual and intelligent systems with
-          an emphasis on practical deployment.
+          My current research focuses on embodied AI, autonomous aerial
+          systems, and reliable visual perception, with particular interests in
+          agent evaluation and benchmarking. My previous research spans
+          low-light image enhancement, computer vision datasets, document
+          intelligence, and efficient deep learning.
         </p>
         <ProfileLinks />
       </div>

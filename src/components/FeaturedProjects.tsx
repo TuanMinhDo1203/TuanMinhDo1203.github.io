@@ -23,7 +23,7 @@ export function FeaturedProjects() {
           {projects.map((project) => (
             <Reveal
               key={project.id}
-              className={`project project-${project.id}`}
+              className={`project project-${project.id} ${projectMedia[project.id] ? "" : "project-no-figure"}`}
             >
               {projectMedia[project.id] && (
                 <div className="project-gallery">
@@ -43,9 +43,11 @@ export function FeaturedProjects() {
               {project.metrics && (
                 <ResearchResults metrics={project.metrics} className="metrics" />
               )}
-              <div className="project-research">
-                <p>{project.contribution}</p>
-              </div>
+              {project.contribution && (
+                <div className="project-research">
+                  <p>{project.contribution}</p>
+                </div>
+              )}
               {project.evaluation && (
                 <div className="evaluation-axes">
                   {project.evaluation.map((axis) => (
@@ -82,11 +84,13 @@ export function FeaturedProjects() {
                   )}
                 </div>
               )}
-              <details className="project-technical">
-                <summary>Technical details</summary>
-                <p>{project.method}</p>
-                {project.optimization && <p>{project.optimization}</p>}
-              </details>
+              {project.method && (
+                <details className="project-technical">
+                  <summary>Technical details</summary>
+                  <p>{project.method}</p>
+                  {project.optimization && <p>{project.optimization}</p>}
+                </details>
+              )}
               </div>
             </Reveal>
           ))}

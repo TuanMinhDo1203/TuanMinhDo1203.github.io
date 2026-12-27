@@ -17,6 +17,7 @@ export const publications: Publication[] = [
     year: 2026,
     role: "First author",
     status: "Accepted",
+    selected: true,
   },
   {
     id: "python-ocr",
@@ -42,6 +43,7 @@ export const publications: Publication[] = [
     venue: "APWeb-WAIM",
     year: 2026,
     role: "First author",
+    selected: true,
     highlight: "3rd Best Research Paper Award",
   },
   {
@@ -69,6 +71,7 @@ export const publications: Publication[] = [
     venue: "MIWAI",
     year: 2026,
     role: "First author",
+    selected: true,
     highlight: "Mean PSNR: 14.75 → 20.09 dB",
   },
   {
@@ -81,6 +84,7 @@ export const publications: Publication[] = [
     journalTier: "SCI Q1",
     year: 2026,
     role: "Co-author",
+    selected: true,
   },
   {
     id: "dicom-preprocessing",

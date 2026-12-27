@@ -63,8 +63,9 @@ test("research-first order and all core evidence are visible by default", async 
   await expect(page.locator(".evaluation-axes > div")).toHaveCount(3);
   await expect(page.locator(".experience-body ul")).toHaveCount(4);
   await expect(page.locator(".experience-body ul").nth(0).locator("li")).toHaveCount(2);
-  await expect(page.locator(".experience-body ul").nth(2).locator("li")).toHaveCount(3);
-  await expect(page.locator(".metrics")).toContainText("81.7 → 23.4s");
+  await expect(page.locator(".experience-body ul").nth(3).locator("li")).toHaveCount(3);
+  await expect(page.locator(".project-ocr .metrics")).toContainText("81.7 → 23.4s");
+  await expect(page.locator(".project-lowlight .metrics")).toContainText("23.28 → 50.24%");
   expect(
     await page
       .locator(".project-research, .metrics")
@@ -124,6 +125,7 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
     page.locator("#publication-waste-classification .journal-tier"),
   ).toHaveText("SCI Q1");
   for (const [filter, count] of [
+    ["Selected", 4],
     ["2026", 7],
     ["2025", 2],
     ["First author", 7],
@@ -149,8 +151,8 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
     const scale = await page.evaluate(() =>
       Number.parseFloat(getComputedStyle(document.documentElement).zoom) || 1,
     );
-    expect(box!.height).toBeLessThanOrEqual(80 * scale);
-    expect(box!.width).toBeLessThanOrEqual(132 * scale);
+    expect(box!.height).toBeLessThanOrEqual(100 * scale);
+    expect(box!.width).toBeLessThanOrEqual(172 * scale);
   }
 });
 
@@ -336,6 +338,13 @@ test("selected paper contributions, social links, and cross-links survive filter
     await expect(email).toHaveAttribute(
       "href",
       "mailto:tuanminhdo1203@gmail.com",
+    );
+  const scholar = page.getByRole("link", { name: "Google Scholar", exact: true });
+  await expect(scholar).toHaveCount(2);
+  for (const link of await scholar.all())
+    await expect(link).toHaveAttribute(
+      "href",
+      "https://scholar.google.com/citations?user=ENY46vgAAAAJ&hl=vi",
     );
   const linkedIn = page.getByRole("link", { name: "LinkedIn", exact: true });
   await expect(linkedIn).toHaveCount(2);

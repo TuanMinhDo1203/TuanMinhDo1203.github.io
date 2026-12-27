@@ -5,6 +5,7 @@ export const experience: Experience[] = [
     logo: "/research/fpt-qaci.png",
     role: "AI Researcher",
     period: "Dec 2026 — Present",
+    track: "research",
     summary: "Embodied AI and computer vision research in the Frontier Innovators Program, mentored by Minh-Tan Pham.",
     contributions: [
       "Conduct research on embodied AI and evaluation methodologies for autonomous aerial systems within the Frontier Innovators Program under the mentorship of Minh-Tan Pham.",
@@ -16,6 +17,7 @@ export const experience: Experience[] = [
     organization: "FPT Software",
     role: "AI Engineer Intern",
     period: "Sep 2026 — Nov 2026",
+    track: "industry",
     logo: "/research/fpt-software.png",
     summary:
       "Connecting enterprise applications with document AI and assisted workflows.",
@@ -33,6 +35,7 @@ export const experience: Experience[] = [
     organization: "FPT Information System (FIS)",
     role: "AI Engineer Intern",
     period: "Oct 2025 — Apr 2026",
+    track: "industry",
     logo: "/research/fpt-is.png",
     summary:
       "Building components for structured document reconstruction and OCR workflows.",
@@ -47,6 +50,7 @@ export const experience: Experience[] = [
     organization: "FPT University, Da Nang",
     role: "Undergraduate AI Researcher",
     period: "Mar 2025 — Present",
+    track: "research",
     logo: "/research/fpt-university.png",
     summary: "Paper and capstone research during undergraduate studies, supervised by Thi-Thu-Hong Phan.",
     contributions: [

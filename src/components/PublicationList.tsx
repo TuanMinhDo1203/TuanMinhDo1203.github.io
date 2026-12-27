@@ -6,7 +6,11 @@ import { SectionTitle, Reveal } from "./SectionLayout";
 export function PublicationList() {
   const [filter, setFilter] = useState("All");
   const filtered = publications.filter(
-    (p) => filter === "All" || String(p.year) === filter || p.role === filter,
+    (p) =>
+      filter === "All" ||
+      (filter === "Selected" && Boolean(p.selected)) ||
+      String(p.year) === filter ||
+      p.role === filter,
   );
   const years = [...new Set(publications.map((p) => p.year))].sort(
     (a, b) => b - a,
@@ -58,7 +62,7 @@ export function PublicationList() {
             role="group"
             aria-label="Filter publications"
           >
-            {["All", ...years.map(String), "First author", "Co-author"].map(
+            {["All", "Selected", ...years.map(String), "First author", "Co-author"].map(
               (value) => (
                 <button
                   key={value}

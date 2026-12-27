@@ -33,6 +33,7 @@ export interface Publication {
   journalTier?: string;
   role: "First author" | "Co-author";
   status?: "Accepted" | "Published";
+  selected?: boolean;
   highlight?: string;
   url?: string;
 }
@@ -42,8 +43,8 @@ export interface Project {
   category: string;
   status: string;
   problem: string;
-  method: string;
-  contribution: string;
+  method?: string;
+  contribution?: string;
   optimization?: string;
   technicalNote?: string;
   evaluation?: { label: string; metrics: string }[];
@@ -76,6 +77,7 @@ export interface Experience {
   organization: string;
   role: string;
   period: string;
+  track: "research" | "industry";
   logo?: string;
   summary: string;
   contributions: string[];

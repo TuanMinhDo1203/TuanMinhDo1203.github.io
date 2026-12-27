@@ -1,9 +1,10 @@
-import { Mail } from "lucide-react";
+import { GraduationCap, Mail } from "lucide-react";
 
-type SocialName = "github" | "email" | "linkedin" | "orcid";
+type SocialName = "github" | "email" | "scholar" | "linkedin" | "orcid";
 
 export function SocialIcon({ name }: { name: SocialName }) {
   if (name === "email") return <Mail size={16} aria-hidden="true" />;
+  if (name === "scholar") return <GraduationCap size={16} aria-hidden="true" />;
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
       {name === "github" && (
