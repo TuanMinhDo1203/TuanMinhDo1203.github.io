@@ -2,6 +2,22 @@ import { verifiedPublications } from "./verifiedPublications";
 import type { Publication } from "../types/content";
 export const publications: Publication[] = [
   {
+    id: "small-dataset",
+    title:
+      "SMALL: A Smartphone Multi-Device Dataset for Low-Light Image Enhancement",
+    authors: [
+      { name: "Tuan-Minh Do", isOwner: true },
+      { name: "Hoang-Phuc Mai" },
+      { name: "Cong-Tam Phan" },
+      { name: "Thi-Thu-Hong Phan" },
+    ],
+    venue: "Data in Brief",
+    journalTier: "Scopus Q1",
+    year: 2026,
+    role: "First author",
+    status: "Accepted",
+  },
+  {
     id: "python-ocr",
     ...verifiedPublications["python-ocr"],
     contribution: {

@@ -78,6 +78,7 @@ export function NewsSection() {
     <section id="news" className="section container">
       <h2>News</h2>
       <ul className="news-list">
+        <li><time>Dec 2026</time><span>Paper <a href="#publication-small-dataset">SMALL: A Smartphone Multi-Device Dataset for Low-Light Image Enhancement</a> accepted to Data in Brief (Scopus Q1).</span></li>
         <li><time>Dec 2026</time><span>Joined FPT QACI as an AI Researcher in the Frontier Innovators Program.</span></li>
         <li><time>2026</time><span>Received the <a href="#publication-python-ocr">3rd Best Research Paper Award at APWeb-WAIM</a>.</span></li>
         <li><time>2026</time><span>Received the 1st Runner-up Presentation Award at SoICT Summer School on Edge AI.</span></li>

@@ -102,12 +102,12 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
   page,
 }) => {
   const entries = page.locator(".publication");
-  await expect(entries).toHaveCount(8);
+  await expect(entries).toHaveCount(9);
   const accepted = entries.filter({ hasText: "EIDT-SIMC" });
   await expect(accepted.locator(".publication-status")).toHaveText("Accepted");
   await expect(accepted.locator("a")).toHaveCount(0);
-  await expect(page.locator(".publication-authors")).toHaveCount(7);
-  await expect(page.locator(".publication-authors strong")).toHaveCount(7);
+  await expect(page.locator(".publication-authors")).toHaveCount(8);
+  await expect(page.locator(".publication-authors strong")).toHaveCount(8);
   await expect(accepted.locator(".publication-authors")).toHaveCount(0);
   await expect(
     page.locator("#publication-python-ocr .publication-authors strong"),
@@ -124,11 +124,11 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
     page.locator("#publication-waste-classification .journal-tier"),
   ).toHaveText("SCI Q1");
   for (const [filter, count] of [
-    ["2026", 6],
+    ["2026", 7],
     ["2025", 2],
-    ["First author", 6],
+    ["First author", 7],
     ["Co-author", 2],
-    ["All", 8],
+    ["All", 9],
   ] as const) {
     await page.getByRole("button", { name: filter, exact: true }).click();
     await expect(entries).toHaveCount(count);
@@ -319,7 +319,7 @@ test("selected paper contributions, social links, and cross-links survive filter
     await page
       .locator('#honors a[href="#publication-red-river-forecasting"]')
       .click();
-    await expect(page.locator(".publication")).toHaveCount(8);
+    await expect(page.locator(".publication")).toHaveCount(9);
     await expect(
       page.locator("#publication-red-river-forecasting"),
     ).toBeFocused();
