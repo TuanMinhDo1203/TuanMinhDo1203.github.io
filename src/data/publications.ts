@@ -3,6 +3,7 @@ import type { Publication } from "../types/content";
 export const publications: Publication[] = [
   {
     id: "small-dataset",
+    url: "https://data.mendeley.com/datasets/vnz4gcw8wk/2",
     title:
       "SMALL: A Smartphone Multi-Device Dataset for Low-Light Image Enhancement",
     authors: [

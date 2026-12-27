@@ -140,7 +140,7 @@ test("all eight works, metadata, accepted status, and publication filters", asyn
     page.locator('.publication a[href^="https://doi.org/"]'),
   ).toHaveCount(7);
   await expect(page.locator(".publication details")).toHaveCount(0);
-  await expect(page.locator(".publication .figure-thumbnail")).toHaveCount(7);
+  await expect(page.locator(".publication .figure-thumbnail")).toHaveCount(8);
   await expect(page.locator(".publication-spotlight")).toHaveCount(2);
   for (const figure of await page
     .locator(".publication:not(.publication-spotlight) .figure-trigger")

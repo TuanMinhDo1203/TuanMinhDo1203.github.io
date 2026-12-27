@@ -143,6 +143,19 @@ export const awardGallery: ResearchImage[] = [
   },
 ];
 export const publicationMedia: Record<string, ResearchImage> = {
+  "SMALL: A Smartphone Multi-Device Dataset for Low-Light Image Enhancement": {
+    src: "/research/small-dataset.png",
+    fullSrc: "/research/originals/small-dataset.png",
+    sourceFile: "SMALL_manuscript_Figure1.png",
+    title: "SMALL dataset: representative low-light and reference image pairs",
+    attribution:
+      "Figure 1 extracted from the accepted Data in Brief manuscript supplied by Tuan Minh Do.",
+    width: 1736,
+    height: 703,
+    alt: "Four representative paired smartphone indoor scenes from the SMALL dataset comparing dark low-light captures (top row) with brighter reference images (bottom row).",
+    caption:
+      "Representative paired low-light and brighter reference smartphone images across four indoor scenes",
+  },
   "CPGA-Stable: Improving Optimization Stability in Physics-Inspired Low-Light Image Enhancement":
     {
       src: "/research/cpga-stable.webp",
