@@ -84,11 +84,15 @@ export function PublicationList() {
             const figure = contribution
               ? selectedPublicationMedia[contribution.figureKey]
               : publicationMedia[p.title];
+            const hasAward = Boolean(
+              p.highlight && (!contribution || p.highlight.includes("Award")),
+            );
+            const isQ1 = Boolean(p.journalTier?.includes("Q1"));
             return (
               <article
                 id={`publication-${p.id}`}
                 tabIndex={-1}
-                className={`publication ${figure ? "has-figure" : ""} ${contribution ? "publication-spotlight" : ""}`}
+                className={`publication ${figure ? "has-figure" : ""} ${contribution ? "publication-spotlight" : ""} ${hasAward ? "publication-award" : ""} ${isQ1 ? "publication-q1" : ""}`}
                 key={p.id}
               >
                 <div className="publication-content">
